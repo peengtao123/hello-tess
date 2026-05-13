@@ -1,3 +1,98 @@
+# 📚 项目文档
+
+本文档站点使用 [VitePress](https://vitepress.dev/) 构建，包含了后台管理系统的完整设计方案。
+
+## 🚀 本地开发
+
+```bash
+# 启动开发服务器(支持热更新)
+npm run docs:dev
+
+# 访问 http://localhost:5173
+```
+
+## 📦 构建生产版本
+
+```bash
+# 构建静态站点
+npm run docs:build
+
+# 预览生产构建
+npm run docs:preview
+```
+
+## 📁 文档结构
+
+```
+docs/
+├── .vitepress/
+│   ├── config.ts          # VitePress 配置文件
+│   └── dist/              # 构建输出目录(已忽略)
+├── README.md              # 文档首页 (当前文件)
+├── 01-architecture/       # 系统架构文档
+├── 02-modules/           # 功能模块文档
+├── 03-implementation/    # 技术实现文档
+├── 04-quality/           # 质量管理文档
+└── 05-management/        # 项目管理文档
+```
+
+## 🔗 相关链接
+
+- [VitePress 官方文档](https://vitepress.dev/)
+- [Markdown 语法指南](https://vitepress.dev/guide/markdown)
+- [主题配置参考](https://vitepress.dev/reference/default-theme-config)
+
+## ⚠️ 注意事项
+
+1. **文件命名**: 文档文件使用小写字母和连字符,如 `system-overview.md`
+2. **内部链接**: 使用相对路径,不带 `.md` 扩展名,如 `[链接](./router-design)`
+3. **Frontmatter**: 每个页面可选添加 YAML Frontmatter 设置标题、描述等元数据
+4. **Vue 组件**: 可以在 Markdown 中使用 Vue 组件,但需要使用 `<ClientOnly>` 包裹浏览器专属代码
+
+## 🎨 Markdown 增强
+
+VitePress 支持以下增强功能:
+
+### 自定义容器
+
+```markdown
+::: tip 提示
+这是一个提示信息
+:::
+
+::: warning 警告
+这是一个警告信息
+:::
+
+::: danger 危险
+这是一个危险信息
+:::
+```
+
+### 代码块高亮
+
+```typescript
+// 自动语法高亮
+const message = 'Hello VitePress!'
+console.log(message)
+```
+
+### 行号显示
+
+在配置中已启用 `lineNumbers: true`,所有代码块自动显示行号。
+
+## 🔄 CI/CD 集成
+
+文档已集成到 GitHub Actions CI/CD 流程:
+
+- **自动构建**: 推送到 main 分支时自动构建
+- **自动部署**: 构建成功后自动部署到 GitHub Pages
+- **质量检查**: 包含死链接检测和构建验证
+
+访问地址: `https://<username>.github.io/<repo>/docs/`
+
+---
+
 # 后台管理系统设计文档
 
 > 本文档集包含了后台管理系统的完整设计方案，已按功能模块拆分为多个独立文档，便于查阅和维护。
